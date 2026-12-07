@@ -84,6 +84,17 @@ python scripts/run_tone_controls.py ham10000 --image_dir ../data/ham10000/images
 
 Configurations in `ham10000`: ResNet-101 and ViT-L/16 with BASE, +RM and +RM+MCLN, and ViT-B/16 with +RM+MCLN, plus the two baselines. Tables are written to `results/<experiment>/tables`, `tables_bs_pairs` and `tables_tone_controls`.
 
+## Additional analyses (revision)
+
+Results of the additional experiments (revised references, capacity control, alternative checkpoint selection) are in `paper_results/ham10000_desc2`, and the bootstrap statistics in `paper_results/revision_stats/bootstrap_10000`. From the repository root:
+
+```
+python tools/revision_matched_spec.py      # exploratory matched-specificity comparison and validation-Youden threshold (Table S11)
+python tools/count_parameters.py           # instantiated vs active parameters outside the image encoder (S6)
+python tools/make_paired_differences.py paper_results/revision_stats/bootstrap_10000/desc.csv  paired_differences.pdf desc    # Fig. 3
+python tools/make_paired_differences.py paper_results/revision_stats/bootstrap_10000/desc2.csv paired_differences_additional.pdf desc2   # Fig. 6
+```
+
 ## Citation
 
 If you use this code, please cite our paper (reference to be added on publication) and R2Gen:
